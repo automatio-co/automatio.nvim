@@ -1,0 +1,61 @@
+*automatio.txt*  Give the Automatio AI agent a task from Neovim
+
+                                                            *automatio*
+CONTENTS
+
+  1. Commands ......................... |automatio-commands|
+  2. API key .......................... |automatio-key|
+  3. Options .......................... |automatio-options|
+  4. Lua .............................. |automatio-lua|
+
+==============================================================================
+1. Commands                                    *automatio-commands* *:Automatio*
+
+:[range]Automatio ask [{task}]
+    Starts a task. With a [range], these lines go with it. Without {task},
+    Neovim asks for it. The answer opens when it is there, and the cursor
+    stays where it is.
+
+:Automatio tasks
+    Lists the newest tasks of your account. The chosen one opens. One that
+    still runs opens when it is done.
+
+:Automatio search {words}
+    Searches the web and lists the results.
+
+:Automatio read {address}
+    Opens the main text of a web page as Markdown.
+
+==============================================================================
+2. API key                                                    *automatio-key*
+
+Make a key at https://automatio.ai/integrations?tab=api-keys with the boxes
+"Agent runs" and "Data tools". Put it into the environment variable
+`AUTOMATIO_API_KEY`, or set `api_key` in |automatio-options|.
+
+`:checkhealth automatio` tests the key. The test costs no credits.
+
+==============================================================================
+3. Options                                                *automatio-options*
+
+>lua
+    require('automatio').setup({
+      -- a string, a command as a list, or a function that returns the key
+      api_key = { 'pass', 'show', 'automatio' },
+      -- 'split', 'vsplit', 'tab' or 'none'
+      open = 'split',
+    })
+<
+Calling setup() is only needed to change an option.
+
+==============================================================================
+4. Lua                                                        *automatio-lua*
+
+require('automatio').ask({task}, {lines}, {filetype})
+    The same as `:Automatio ask`. {lines} is a list of strings or nil.
+
+require('automatio').status()
+    "Automatio: 2 working", or an empty string when nothing runs. For your
+    'statusline'.
+
+vim:tw=78:ts=8:ft=help:norl:
